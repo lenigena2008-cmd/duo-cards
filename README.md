@@ -1,12 +1,14 @@
-# Duo Cards — Starter GitHub + Capacitor + Supabase
+# Duo Cards +18 — Starter GitHub + Capacitor + Supabase
+
+Contient **97 cartes par défaut +18** réparties en 7 catégories, avec réponses strictement limitées à **Oui**, **Non** ou **Peut-être**.
 
 ## 1. Déposer sur GitHub
 Extrais le contenu de cette archive à la racine de ton dépôt GitHub (branche `main`).
 
-## 2. Configurer Supabase (optionnel pour tester en local)
+## 2. Configurer Supabase
 1. Crée un projet sur [supabase.com](https://supabase.com).
 2. Exécute le contenu de `supabase.sql` dans **SQL Editor**.
-3. Copie ton **Project URL** et ta clé **anon public** (`Settings > API`) dans `www/app.js`.
+3. Copie ton **Project URL** et ta clé **anon / publishable** dans `www/app.js`.
 
 ## 3. Compiler l'APK sur GitHub Actions
 1. Pousse les fichiers sur `main`.
