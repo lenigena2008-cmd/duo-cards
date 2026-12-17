@@ -1,6 +1,6 @@
 // Remplace ces deux valeurs par celles de ton projet Supabase (Settings > API)
-const SUPABASE_URL = "TON_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "TA_CLE_ANON_SUPABASE";
+const SUPABASE_URL = "https://izbomwawebbicjtthozz.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_9X205pIxwVXHZXD2zt4gLg_KbrgA-r3";
 
 const DEFAULT_CARDS = [
   { id: "def-1", category: "Les bases", content: "Organiser une soirée sans écrans avec votre playlist préférée." },
