@@ -1,0 +1,6 @@
+{
+  "appId": "com.duo.cards",
+  "appName": "Duo Cards",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
