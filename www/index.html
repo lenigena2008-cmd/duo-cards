@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Duo Cards</title>
+  <title>Duo Cards +18</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -11,7 +11,7 @@
   <div class="app-shell">
     <header class="top-bar">
       <div>
-        <h1>Duo Cards</h1>
+        <h1>Duo Cards <span class="age-badge">+18</span></h1>
         <span id="room-badge" class="badge">Hors ligne</span>
       </div>
       <button id="btn-room" class="ghost-btn" type="button">Salon</button>
@@ -62,18 +62,23 @@
         <span id="deck-counter" class="muted">0 / 0</span>
       </div>
 
+      <div class="vote-status-bar">
+        <span>Ta réponse sur cette carte :</span>
+        <strong id="current-vote-label" class="vote-pill none">Aucune</strong>
+      </div>
+
       <div id="card-stage" class="card-stage">
         <article id="active-card" class="swipe-card">
           <div id="card-category" class="card-tag">Catégorie</div>
           <p id="card-text" class="card-text">Chargement des cartes...</p>
-          <div class="swipe-hint">Glisse à gauche = Non · À droite = Oui · Haut = Peut-être</div>
+          <div class="swipe-hint">Glisse : Droite = Oui · Gauche = Non · Haut = Peut-être</div>
         </article>
       </div>
 
       <div class="vote-controls">
-        <button id="btn-no" class="vote-btn no" type="button">Non</button>
-        <button id="btn-maybe" class="vote-btn maybe" type="button">Peut-être</button>
         <button id="btn-yes" class="vote-btn yes" type="button">Oui</button>
+        <button id="btn-maybe" class="vote-btn maybe" type="button">Peut-être</button>
+        <button id="btn-no" class="vote-btn no" type="button">Non</button>
       </div>
     </main>
 
@@ -88,13 +93,13 @@
 
     <!-- Onglet 3 : Créer une carte perso -->
     <section id="tab-create" class="tab-panel">
-      <h2>Ajouter une carte</h2>
+      <h2>Ajouter une carte +18</h2>
       <form id="create-card-form" class="card-form">
         <label class="field-label" for="new-card-category">Catégorie</label>
-        <input id="new-card-category" type="text" placeholder="Ex: Les bases, À chaud, Dehors..." required />
+        <input id="new-card-category" type="text" placeholder="Ex: À chaud (+18), Fantasmes (+18)..." required />
 
         <label class="field-label" for="new-card-content">Texte de la carte</label>
-        <textarea id="new-card-content" rows="4" placeholder="Écris une idée, une question ou un défi..." required></textarea>
+        <textarea id="new-card-content" rows="4" placeholder="Écris une idée, une question ou un défi +18..." required></textarea>
 
         <button class="primary-btn full" type="submit">Enregistrer la carte</button>
         <p id="create-feedback" class="muted small-note"></p>

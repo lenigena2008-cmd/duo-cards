@@ -45,6 +45,18 @@ body {
 .top-bar h1 {
   margin: 0;
   font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.age-badge {
+  background: rgba(255, 77, 109, 0.2);
+  color: #ff758f;
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .badge {
@@ -109,6 +121,30 @@ body {
   gap: 8px;
 }
 
+.vote-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.vote-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.vote-pill.none { background: var(--surface-2); color: var(--muted); }
+.vote-pill.oui { background: rgba(46, 196, 182, 0.2); color: var(--yes); }
+.vote-pill.peut-etre { background: rgba(255, 190, 11, 0.2); color: var(--maybe); }
+.vote-pill.non { background: rgba(239, 71, 111, 0.2); color: #ff758f; }
+
 select, input, textarea {
   width: 100%;
   background: var(--surface);
@@ -121,7 +157,7 @@ select, input, textarea {
 
 .card-stage {
   flex: 1;
-  min-height: 290px;
+  min-height: 270px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -130,7 +166,7 @@ select, input, textarea {
 
 .swipe-card {
   width: 100%;
-  min-height: 270px;
+  min-height: 255px;
   background: linear-gradient(160deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -154,7 +190,7 @@ select, input, textarea {
 }
 
 .card-text {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1.45;
   text-align: center;
   margin: 18px 0;
@@ -183,9 +219,9 @@ select, input, textarea {
   color: #101114;
 }
 
-.vote-btn.no { background: var(--no); color: #fff; }
-.vote-btn.maybe { background: var(--maybe); }
 .vote-btn.yes { background: var(--yes); }
+.vote-btn.maybe { background: var(--maybe); }
+.vote-btn.no { background: var(--no); color: #fff; }
 
 .matches-list {
   display: flex;
