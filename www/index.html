@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Duo Cards</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>Duo Cards</h1>
+        <span id="room-badge" class="badge">Hors ligne</span>
+      </div>
+      <button id="btn-room" class="ghost-btn" type="button">Salon</button>
+    </header>
+
+    <!-- Modale Salon / Connexion -->
+    <section id="room-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Rejoindre ou créer un salon</h2>
+        <p class="muted">Partage le code à 6 caractères avec ton partenaire et choisissez chacun votre côté.</p>
+
+        <label class="field-label" for="room-code-input">Code du salon</label>
+        <div class="code-row">
+          <input id="room-code-input" type="text" maxlength="6" placeholder="EX: 7K4M9P" autocomplete="off" />
+          <button id="btn-gen-code" class="secondary-btn" type="button">Aléatoire</button>
+        </div>
+
+        <label class="field-label">Ton profil</label>
+        <div class="role-row">
+          <button type="button" class="role-btn active" data-role="A">Joueur A</button>
+          <button type="button" class="role-btn" data-role="B">Joueur B</button>
+        </div>
+
+        <div id="supabase-status" class="muted small-note"></div>
+
+        <div class="modal-actions">
+          <button id="btn-close-modal" class="ghost-btn" type="button">Fermer</button>
+          <button id="btn-save-room" class="primary-btn" type="button">Entrer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation par onglets -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="play" type="button">Jouer</button>
+      <button class="tab-btn" data-tab="matches" type="button">
+        Matchs <span id="match-count" class="pill">0</span>
+      </button>
+      <button class="tab-btn" data-tab="create" type="button">+ Carte</button>
+    </nav>
+
+    <!-- Onglet 1 : Jouer -->
+    <main id="tab-play" class="tab-panel active">
+      <div class="filter-bar">
+        <select id="category-filter" aria-label="Filtrer par catégorie">
+          <option value="ALL">Toutes les catégories</option>
+        </select>
+        <span id="deck-counter" class="muted">0 / 0</span>
+      </div>
+
+      <div id="card-stage" class="card-stage">
+        <article id="active-card" class="swipe-card">
+          <div id="card-category" class="card-tag">Catégorie</div>
+          <p id="card-text" class="card-text">Chargement des cartes...</p>
+          <div class="swipe-hint">Glisse à gauche = Non · À droite = Oui · Haut = Peut-être</div>
+        </article>
+      </div>
+
+      <div class="vote-controls">
+        <button id="btn-no" class="vote-btn no" type="button">Non</button>
+        <button id="btn-maybe" class="vote-btn maybe" type="button">Peut-être</button>
+        <button id="btn-yes" class="vote-btn yes" type="button">Oui</button>
+      </div>
+    </main>
+
+    <!-- Onglet 2 : Matchs communs -->
+    <section id="tab-matches" class="tab-panel">
+      <div class="section-head">
+        <h2>Validés à deux</h2>
+        <button id="btn-refresh-matches" class="ghost-btn" type="button">Actualiser</button>
+      </div>
+      <div id="matches-list" class="matches-list"></div>
+    </section>
+
+    <!-- Onglet 3 : Créer une carte perso -->
+    <section id="tab-create" class="tab-panel">
+      <h2>Ajouter une carte</h2>
+      <form id="create-card-form" class="card-form">
+        <label class="field-label" for="new-card-category">Catégorie</label>
+        <input id="new-card-category" type="text" placeholder="Ex: Les bases, À chaud, Dehors..." required />
+
+        <label class="field-label" for="new-card-content">Texte de la carte</label>
+        <textarea id="new-card-content" rows="4" placeholder="Écris une idée, une question ou un défi..." required></textarea>
+
+        <button class="primary-btn full" type="submit">Enregistrer la carte</button>
+        <p id="create-feedback" class="muted small-note"></p>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
